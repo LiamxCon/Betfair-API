@@ -1,0 +1,15 @@
+/xds_nfs/edp_processed/BASIC/2026/Feb/13/35261759/1.253990698.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/14/35241508/1.253772842.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/20/35286391/1.254269279.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/21/35271701/1.254110200.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/27/35306078/1.254552610.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/5/35018780/1.251244067.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/5/35230761/1.253638185.bz2
+/xds_nfs/edp_processed/BASIC/2026/Feb/7/35232869/1.253655399.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/14/35346410/1.254952251.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/14/35364639/1.255310340.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/15/35375685/1.255346430.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/17/35376043/1.255461895.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/2/35315316/1.254672456.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/6/35296951/1.254392836.bz2
+/xds_nfs/edp_processed/BASIC/2026/Mar/7/35341649/1.254890715.bz2

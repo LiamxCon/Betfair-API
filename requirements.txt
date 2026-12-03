@@ -1,0 +1,8 @@
+betfairlightweight>=2.24.0
+ipykernel>=7.0
+ipywidgets>=8.1
+jupyter>=1.1
+notebook>=7.4
+numpy>=2.0
+pandas>=3.0
+requests>=2.32
