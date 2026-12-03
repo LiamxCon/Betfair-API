@@ -2,7 +2,7 @@
 
 This repository reads historical Betfair Exchange prices for pre-match analysis. The example follows one **France v Ireland** Match Odds market from Betfair’s JSON feed to CSV rows you can use in a backtest.
 
-[Raw CSV sample](#raw-csv-sample) · [Backtesting layout](#recommended-tidy-data-for-backtesting) · [Field reference](#field-reference) · [Read the data in Python](#read-the-data-in-python)
+[Raw CSV sample](#raw-csv-sample) · [Backtesting layout](#recommended-tidy-data-for-backtesting) · [Field reference](#field-reference) · [Load data for a backtest](#load-data-for-a-backtest)
 
 ## How one JSON message becomes two CSV rows
 
@@ -163,12 +163,34 @@ Market status applies to the whole market. Each runner can have its own status. 
 
 </details>
 
-## Read the data in Python
+## Load data for a backtest
 
-Run this from the project directory with the project dependencies installed and Betfair Historical Data access configured in `credentials.json`. The loader fetches the listed archives into memory. Here, `messages[0]` contains the first definition and `messages[3]` contains the two runner prices shown above. [Requirements](requirements.txt) · [Archive loader](betfair_archive.py) · [Archive file list](six_nations_files.txt)
+From the project root, run `.\.venv\Scripts\python.exe` if the project environment is installed. On a new machine, create it with `python -m venv .venv` and install the API dependencies with `.\.venv\Scripts\python.exe -m pip install betfairlightweight requests`. The notebooks use the additional dependencies in `requirements.txt`. Keep the Betfair username, password and app key in a local `credentials.json` next to `betfair_login.py`, using the keys `username`, `password` and `app_key`. The loader handles login.
 
 ```python
-from betfair_archive import load_six_nations_files
+from datetime import date
+from betfair.betfair_archive import available_packages, find_market_files, load_market_files
+
+# Inspect the available sport, plan and month before choosing a date range.
+packages = available_packages()
+print([(p["sport"], p["plan"], p["forDate"]) for p in packages])
+
+# Example search for one fixture within an available package.
+paths = find_market_files(
+    sport="Other Sports",
+    start=date(2026, 2, 5),
+    end=date(2026, 2, 5),
+    event_id="35018780",
+)
+markets = load_market_files(paths)
+```
+
+Reuse `markets` for every strategy in an experiment. Check the market definitions to confirm the fixtures and competition. Record the market IDs and strategy rules with the results. Compare candidate rules on earlier fixtures, then evaluate the chosen rule on later fixtures. Use only prices published by the decision time. Last traded prices give an approximate entry price and do not guarantee a matched bet.
+
+The two strategy notebooks discover the February and March 2026 Ireland Match Odds archives directly from Betfair and process the messages in memory. This example loads the same data from the project root. [Archive loader](betfair/betfair_archive.py)
+
+```python
+from betfair.betfair_archive import load_six_nations_files
 
 messages = load_six_nations_files()["1.251244067.bz2"]
 print(messages[0]["mc"][0]["marketDefinition"]["runners"])
