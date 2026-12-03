@@ -165,11 +165,11 @@ Market status applies to the whole market. Each runner can have its own status. 
 
 ## Load data for a backtest
 
-From the project root, run `.\.venv\Scripts\python.exe` if the project environment is installed. On a new machine, create it with `python -m venv .venv` and install the API dependencies with `.\.venv\Scripts\python.exe -m pip install betfairlightweight requests`. The notebooks use the additional dependencies in `requirements.txt`. Keep the Betfair username, password and app key in a local `credentials.json` next to `betfair_login.py`, using the keys `username`, `password` and `app_key`. The loader handles login.
+From the project root, run `.\.venv\Scripts\python.exe` if the project environment is installed. On a new machine, create it with `python -m venv .venv` and install the API dependencies with `.\.venv\Scripts\python.exe -m pip install betfairlightweight requests`. The notebooks use the additional dependencies in `requirements.txt`. Keep the Betfair username, password and app key in a local `credentials.json` next to `connector.py`, using the keys `username`, `password` and `app_key`. The connector logs in on first use and reuses the authenticated session throughout the notebook kernel.
 
 ```python
 from datetime import date
-from betfair.betfair_archive import available_packages, find_market_files, load_market_files
+from betfair.connector import available_packages, find_market_files, load_market_files
 
 # Inspect the available sport, plan and month before choosing a date range.
 packages = available_packages()
@@ -187,10 +187,10 @@ markets = load_market_files(paths)
 
 Reuse `markets` for every strategy in an experiment. Check the market definitions to confirm the fixtures and competition. Record the market IDs and strategy rules with the results. Compare candidate rules on earlier fixtures, then evaluate the chosen rule on later fixtures. Use only prices published by the decision time. Last traded prices give an approximate entry price and do not guarantee a matched bet.
 
-The two strategy notebooks discover the February and March 2026 Ireland Match Odds archives directly from Betfair and process the messages in memory. This example loads the same data from the project root. [Archive loader](betfair/betfair_archive.py)
+The two strategy notebooks discover the February and March 2026 Ireland Match Odds archives directly from Betfair and process the messages in memory. This example loads the same data from the project root. [Betfair connector](betfair/connector.py)
 
 ```python
-from betfair.betfair_archive import load_six_nations_files
+from betfair.connector import load_six_nations_files
 
 messages = load_six_nations_files()["1.251244067.bz2"]
 print(messages[0]["mc"][0]["marketDefinition"]["runners"])
